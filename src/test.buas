@@ -1,0 +1,12 @@
+make a=5;
+
+if (a>2) {
+    display("yes it is greater");
+}
+
+make i = 0;
+
+while (i < 3) {
+    display(i);
+    i = i + 1;
+}
