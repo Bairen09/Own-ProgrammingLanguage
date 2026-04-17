@@ -14,6 +14,14 @@ public class CompilerService {
             Lexer lexer = new Lexer(code);
             List<Token> tokens = lexer.tokenize();
 
+            // 🔥 ADD THIS (PRINT TOKENS IN CONSOLE)
+            System.out.println("===== TOKENS =====");
+            for (Token t : tokens) {
+                System.out.println(t);
+            }
+            System.out.println("==================");
+            System.out.println("----OUTPUT----");
+
             Parser parser = new Parser(tokens);
             List<Stmt> statements = parser.parse();
 

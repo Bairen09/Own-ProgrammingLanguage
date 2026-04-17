@@ -1,4 +1,9 @@
+import ast.ASTPrinter;
+import ast.Stmt;
 import com.sun.net.httpserver.HttpServer;
+import lexer.Lexer;
+import lexer.Token;
+import parser.Parser;
 import service.CompilerService;
 
 import java.io.*;
@@ -6,6 +11,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 public class Main {
 
@@ -47,6 +53,26 @@ public class Main {
             }
 
             byte[] response = sb.toString().getBytes();
+
+            exchange.sendResponseHeaders(200, response.length);
+            OutputStream os = exchange.getResponseBody();
+            os.write(response);
+            os.close();
+        });
+        server.createContext("/ast", exchange -> {
+            exchange.getResponseHeaders().add("Access-Control-Allow-Origin", "*");
+
+            String code = new String(exchange.getRequestBody().readAllBytes());
+
+            Lexer lexer = new Lexer(code);
+            List<Token> tokens = lexer.tokenize();
+
+            Parser parser = new Parser(tokens);
+            List<Stmt> statements = parser.parse();
+
+            String ast = ASTPrinter.print(statements);
+
+            byte[] response = ast.getBytes();
 
             exchange.sendResponseHeaders(200, response.length);
             OutputStream os = exchange.getResponseBody();

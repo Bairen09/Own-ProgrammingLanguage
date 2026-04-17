@@ -46,7 +46,7 @@
             border: 1px solid #1f2937;
             padding: 10px;
             border-radius: 8px;
-            width: 50%;
+            width: 33%;
         }
 
         .box { white-space: pre-wrap; min-height: 100px; }
@@ -68,6 +68,10 @@
 
 <div class="container">
     <div class="panel"><h3>Tokens</h3><div id="tokens" class="box"></div></div>
+    <div class="panel">
+        <h3>AST</h3>
+        <div id="ast" class="box"></div>
+    </div>
     <div class="panel"><h3>Output</h3><div id="output" class="box"></div></div>
 </div>
 
@@ -84,7 +88,15 @@
 
         const res2 = await fetch("http://localhost:8080/tokens",{method:"POST",body:code});
         document.getElementById("tokens").innerText = await res2.text();
-    }
+
+        const res3 = await fetch("http://localhost:8080/ast", {
+        method: "POST",
+        body: code
+        });
+
+        const ast = await res3.text();
+        document.getElementById("ast").innerText = ast;
+        }
 
     function clearAll(){
         code.value=""; tokens.innerText=""; output.innerText="";

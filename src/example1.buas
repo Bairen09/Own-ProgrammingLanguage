@@ -1,2 +1,11 @@
-make a=9;
-display(a);
+make a=2;
+make b=5;
+
+make c=a;
+a=b;
+b=c;
+
+display("new a is");
+display( a);
+display("new b is");
+display(b);
